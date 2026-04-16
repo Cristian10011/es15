@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h3>Calcolatore Banconote</h3>
+
+<input type="number" id="inputSomma" placeholder="Inserisci somma">
+<button onclick="eseguiAlgoritmo()">Calcola</button>
+
+<p id="output"></p>
+
+<script>
+function eseguiAlgoritmo() {
+// 1. Leggiamo la somma dall'input
+let somma = document.getElementById("inputSomma").value;
+
+// 2. Traduzione letterale del tuo schema (usiamo Math.floor per la divisione intera)
+let banconote50 = Math.floor(somma / 50);
+let resto50 = somma % 50;
+
+let banconote20 = Math.floor(resto50 / 20);
+let resto20 = resto50 % 20;
+
+let banconote10 = Math.floor(resto20 / 10);
+
+// 3. Prepariamo il messaggio finale (il blocco "risultato" dello schema)
+let risultato = "Somma: " + somma +
+"<br>50€: " + banconote50 +
+"<br>20€: " + banconote20 +
+"<br>10€: " + banconote10;
+
+// 4. Lo scriviamo nella pagina
+document.getElementById("output").innerHTML = risultato;
+}
+</script>
+
+</body>
+</html>
